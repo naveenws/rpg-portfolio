@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore the interactive RPG Campaign Map Portfolio of Naveen W.S, AI & Data Science Student and Data Alchemist. Explore skills, projects, and achievements.">
+    <title>The Journey of Naveen W.S | AI & Data Science Portfolio</title>
+    <!-- Fonts from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;700;800&family=Marcellus&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Start Screen Overlay (Solves Browser Audio Lock & Sets the Mood) -->
+    <div id="start-screen" class="game-overlay">
+        <div class="start-banner">
+            <h1 class="start-title font-cinzel">THE JOURNEY OF NAVEEN W.S</h1>
+            <p class="start-subtitle">AI & DATA SCIENCE STUDENT</p>
+            <div class="start-decor"></div>
+            <button id="start-btn" class="rpg-btn large">PRESS START TO BEGIN ADVENTURE</button>
+            <p class="start-hint">For the full cinematic experience, please enable sound.</p>
+        </div>
+    </div>
+
+    <!-- Main Game Viewport -->
+    <main id="game-viewport">
+        <!-- The Interactive Map Wrapper -->
+        <div id="map-container">
+            <img src="assets/map.png" id="map-bg" alt="Fantasy RPG World Map" draggable="false">
+            
+            <!-- Animated Canvas Overlay (Particles, Clouds, Waterfall Mist) -->
+            <canvas id="effects-canvas"></canvas>
+
+            <!-- Path Waypoints Overlay -->
+            <svg id="map-paths-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <!-- SVG path showing connecting lines -->
+                <path id="active-path-line" d="" fill="none" stroke="rgba(251, 191, 36, 0.5)" stroke-width="0.3" stroke-dasharray="1 1" />
+            </svg>
+
+            <!-- Floating Ships in Project Harbor (Region 5) -->
+            <div id="harbor-ships">
+                <!-- Ship 1: IMDb Movie Analyzer -->
+                <div class="harbor-ship ship-1" data-project="1" style="left: 38%; top: 57%;">
+                    <div class="ship-banner">IMDb</div>
+                    <svg viewBox="0 0 64 64" class="ship-svg">
+                        <path d="M12 40 C12 40, 20 48, 32 48 C44 48, 52 40, 52 40 L50 35 L14 35 Z" fill="#6d4c41"/>
+                        <path d="M30 10 L30 35 L34 35 L34 10 Z" fill="#8d6e63"/>
+                        <path d="M34 12 L48 24 L34 28 Z" fill="#eeeeee"/>
+                        <path d="M30 14 L18 22 L30 26 Z" fill="#eeeeee"/>
+                        <path d="M32 6 L36 8 L32 10 Z" fill="#d84315"/>
+                    </svg>
+                </div>
+                <!-- Ship 2: Crypto Tracker -->
+                <div class="harbor-ship ship-2" data-project="2" style="left: 45%; top: 59%;">
+                    <div class="ship-banner">Crypto</div>
+                    <svg viewBox="0 0 64 64" class="ship-svg">
+                        <path d="M12 40 C12 40, 20 48, 32 48 C44 48, 52 40, 52 40 L50 35 L14 35 Z" fill="#5d4037"/>
+                        <path d="M30 10 L30 35 L34 35 L34 10 Z" fill="#78909c"/>
+                        <path d="M34 12 L50 20 L34 25 Z" fill="#eeeeee"/>
+                        <path d="M32 6 L36 8 L32 10 Z" fill="#ffd54f"/>
+                    </svg>
+                </div>
+                <!-- Ship 3: Aptitude Platform -->
+                <div class="harbor-ship ship-3" data-project="3" style="left: 51%; top: 58%;">
+                    <div class="ship-banner">Aptitude</div>
+                    <svg viewBox="0 0 64 64" class="ship-svg">
+                        <path d="M12 40 C12 40, 20 48, 32 48 C44 48, 52 40, 52 40 L50 35 L14 35 Z" fill="#6d4c41"/>
+                        <path d="M30 10 L30 35 L34 35 L34 10 Z" fill="#8d6e63"/>
+                        <path d="M34 12 L46 25 L34 29 Z" fill="#eeeeee"/>
+                        <path d="M32 6 L36 8 L32 10 Z" fill="#0288d1"/>
+                    </svg>
+                </div>
+                <!-- Ship 4: Web Scraping -->
+                <div class="harbor-ship ship-4" data-project="4" style="left: 56%; top: 60%;">
+                    <div class="ship-banner">Scraping</div>
+                    <svg viewBox="0 0 64 64" class="ship-svg">
+                        <path d="M12 40 C12 40, 20 48, 32 48 C44 48, 52 40, 52 40 L50 35 L14 35 Z" fill="#4e342e"/>
+                        <path d="M30 10 L30 35 L34 35 L34 10 Z" fill="#78909c"/>
+                        <path d="M34 12 L48 22 L34 27 Z" fill="#eeeeee"/>
+                        <path d="M32 6 L36 8 L32 10 Z" fill="#4caf50"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Glowing Swirling Portal Overlay in Internship Portal (Region 8) -->
+            <div id="portal-animation" style="left: 82.5%; top: 74.5%;">
+                <div class="portal-ring ring-1"></div>
+                <div class="portal-ring ring-2"></div>
+                <div class="portal-ring ring-3"></div>
+                <div class="portal-center"></div>
+            </div>
+
+            <!-- Flying Creatures (around AI Citadel - Region 7) -->
+            <div id="flying-creatures">
+                <div class="creature creature-1"></div>
+                <div class="creature creature-2"></div>
+            </div>
+
+            <!-- Map Interactive Nodes (Regions 1-8 overlayed at exact coordinates) -->
+            <div class="map-node node-1 active" data-region="1" style="left: 18%; top: 38%;">
+                <div class="node-glow"></div>
+                <div class="node-marker">1</div>
+                <div class="node-label">Starter Village</div>
+            </div>
+            
+            <div class="map-node node-2" data-region="2" style="left: 35%; top: 23%;">
+                <div class="node-glow"></div>
+                <div class="node-marker">2</div>
+                <div class="node-label">Python Woods</div>
+            </div>
+
+            <div class="map-node node-3" data-region="3" style="left: 56%; top: 20%;">
+                <div class="node-glow"></div>
+                <div class="node-marker">3</div>
+                <div class="node-label">Automation Canyon</div>
+            </div>
+
+            <div class="map-node node-4" data-region="4" style="left: 80%; top: 25%;">
+                <div class="node-glow"></div>
+                <div class="node-marker">4</div>
+                <div class="node-label">Data Kingdom</div>
+            </div>
+
+            <div class="map-node node-5" data-region="5" style="left: 48%; top: 48%;">
+                <div class="node-glow"></div>
+                <div class="node-marker">5</div>
+                <div class="node-label">Project Harbor</div>
+            </div>
+
+            <div class="map-node node-6" data-region="6" style="left: 18%; top: 72%;">
+                <div class="node-glow"></div>
+                <div class="node-marker">6</div>
+                <div class="node-label">Achievement Mountain</div>
+            </div>
+
+            <div class="map-node node-7" data-region="7" style="left: 46%; top: 82%;">
+                <div class="node-glow"></div>
+                <div class="node-marker">7</div>
+                <div class="node-label">AI Citadel</div>
+            </div>
+
+            <div class="map-node node-8" data-region="8" style="left: 82%; top: 74%;">
+                <div class="node-glow"></div>
+                <div class="node-marker">8</div>
+                <div class="node-label">Internship Portal</div>
+            </div>
+
+            <!-- Animated Character Sprite (Naveen the Data Alchemist) -->
+            <div id="character-sprite" style="left: 18%; top: 38%;">
+                <div class="sprite-visual">
+                    <!-- SVG Character Design -->
+                    <svg viewBox="0 0 64 64" width="64" height="64" class="character-svg">
+                        <!-- Head / Hair -->
+                        <path d="M24 24 Q32 12 40 24 Q32 26 24 24" fill="#3e2723"/>
+                        <circle cx="32" cy="25" r="7" fill="#ffe082"/>
+                        <path d="M26 20 Q32 14 38 20 L35 15 L29 15 Z" fill="#2d1d18"/>
+                        <!-- Eyes -->
+                        <circle cx="29" cy="25" r="1" fill="#00e5ff"/>
+                        <circle cx="35" cy="25" r="1" fill="#00e5ff"/>
+                        <!-- Alchemist Hood -->
+                        <path d="M22 28 C22 28, 32 16, 42 28 L40 32 L24 32 Z" fill="#1e3a8a" opacity="0.8"/>
+                        <!-- Blue Wizard Robe / Cape -->
+                        <path d="M20 32 L44 32 L46 54 L18 54 Z" fill="#2563eb"/>
+                        <path d="M24 32 L40 32 L44 56 L20 56 Z" fill="#1e3a8a"/>
+                        <!-- Gold Alchemist Belt / Trim -->
+                        <rect x="25" y="44" width="14" height="3" fill="#fbbf24"/>
+                        <circle cx="32" cy="45.5" r="3" fill="#d97706"/>
+                        <!-- Magical Staff -->
+                        <line x1="42" y1="20" x2="42" y2="56" stroke="#78350f" stroke-width="2.5"/>
+                        <!-- Glowing Orb at top of Staff -->
+                        <circle id="staff-orb" cx="42" cy="18" r="4.5" fill="#a855f7"/>
+                    </svg>
+                </div>
+                <div class="character-shadow"></div>
+                <div class="character-label">Naveen</div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- HEADS-UP DISPLAY (HUD) INTERFACE PANELS    -->
+        <!-- ========================================== -->
+        
+        <!-- Header Banner -->
+        <header id="hud-header" class="hud-transition">
+            <div class="header-scroll-container">
+                <div class="header-wing left"></div>
+                <div class="header-title-box">
+                    <span class="header-pre">THE JOURNEY OF</span>
+                    <h1 class="header-title font-cinzel">NAVEEN W.S</h1>
+                    <span class="header-sub">AI & DATA SCIENCE STUDENT</span>
+                </div>
+                <div class="header-wing right"></div>
+            </div>
+        </header>
+
+        <!-- Top-Left: Character Profile Panel -->
+        <section id="hud-character-profile" class="hud-panel glass-panel hud-transition">
+            <div class="profile-layout">
+                <div class="avatar-frame">
+                    <!-- Custom SVG Avatar representing a Data Alchemist -->
+                    <svg viewBox="0 0 64 64" class="avatar-svg">
+                        <defs>
+                            <linearGradient id="avatar-grad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#1e3a8a" />
+                                <stop offset="100%" stop-color="#7e22ce" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="32" cy="32" r="30" fill="url(#avatar-grad)"/>
+                        <circle cx="32" cy="32" r="25" fill="none" stroke="#eab308" stroke-dasharray="4 2" stroke-width="1"/>
+                        <circle cx="32" cy="26" r="10" fill="#fef08a"/>
+                        <path d="M22 24 C22 14, 42 14, 42 24 C37 16, 27 16, 22 24" fill="#3b2314"/>
+                        <path d="M20 28 C20 16, 44 16, 44 28 C44 38, 20 38, 20 28" fill="#1d4ed8" opacity="0.6"/>
+                        <circle cx="28" cy="26" r="1" fill="#22d3ee"/>
+                        <circle cx="36" cy="26" r="1" fill="#22d3ee"/>
+                        <path d="M20 38 L44 38 L48 60 L16 60 Z" fill="#1e40af"/>
+                        <circle cx="32" cy="45" r="4" fill="#f59e0b"/>
+                    </svg>
+                </div>
+                <div class="profile-stats">
+                    <div class="name-badge">
+                        <span class="profile-name">NAVEEN W.S</span>
+                        <span class="profile-badge">DATA ALCHEMIST</span>
+                    </div>
+                    <div class="level-box">
+                        <span class="level-label">LEVEL 20</span>
+                        <div class="xp-bar-container">
+                            <div class="xp-bar" style="width: 78.5%;"></div>
+                            <span class="xp-text">7,850 / 10,000 XP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Top-Right: Game Menu Buttons -->
+        <section id="hud-top-menu">
+            <button class="menu-btn" data-tooltip="Map"><span class="menu-text font-cinzel">Map</span></button>
+            <button class="menu-btn" data-tooltip="Quest"><span class="menu-text font-cinzel">Quest</span></button>
+            <button class="menu-btn" data-tooltip="Skills"><span class="menu-text font-cinzel">Skills</span></button>
+            <button class="menu-btn" data-tooltip="Inventory"><span class="menu-text font-cinzel">Inventory</span></button>
+            <button class="menu-btn" data-tooltip="Journal"><span class="menu-text font-cinzel">Journal</span></button>
+            <button class="menu-btn" id="toggle-hud-btn" data-tooltip="Toggle UI Focus"><span class="menu-text font-cinzel">Toggle UI</span></button>
+        </section>
+
+        <!-- Left-Sidebar Panels: Quests & Stats -->
+        <aside id="hud-left-sidebar" class="hud-sidebar hud-transition">
+            <!-- Quests Panel -->
+            <div id="quest-tracker" class="hud-panel glass-panel">
+                <h3 class="panel-title golden-title"><span class="title-star">&#9733;</span> ACTIVE QUESTS</h3>
+                
+                <div class="quest-item main-quest">
+                    <div class="quest-header">
+                        <span class="quest-tag main">MAIN QUEST</span>
+                        <span class="quest-percent">72%</span>
+                    </div>
+                    <p class="quest-desc">Become an AI & Data Science Professional</p>
+                    <div class="quest-progress-container">
+                        <div class="quest-progress-bar main-bar" style="width: 72%;"></div>
+                    </div>
+                </div>
+
+                <div class="quest-item side-quest">
+                    <div class="quest-header">
+                        <span class="quest-tag side">SIDE QUEST</span>
+                        <span class="quest-percent">60%</span>
+                    </div>
+                    <p class="quest-desc">Secure a Data Analyst Internship</p>
+                    <div class="quest-progress-container">
+                        <div class="quest-progress-bar side-bar" style="width: 60%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Panel -->
+            <div id="stats-panel" class="hud-panel glass-panel">
+                <h3 class="panel-title golden-title"><span class="title-shield">&#9825;</span> HERO STATS</h3>
+                <ul class="stats-list">
+                    <li class="stat-item">
+                        <span class="stat-icon">&#128293;</span>
+                        <span class="stat-label">Skills Unlocked</span>
+                        <span class="stat-value">18 / 25</span>
+                    </li>
+                    <li class="stat-item">
+                        <span class="stat-icon">&#128674;</span>
+                        <span class="stat-label">Projects Built</span>
+                        <span class="stat-value">4 / 10</span>
+                    </li>
+                    <li class="stat-item">
+                        <span class="stat-icon">&#127942;</span>
+                        <span class="stat-label">Achievements</span>
+                        <span class="stat-value">12 / 20</span>
+                    </li>
+                    <li class="stat-item">
+                        <span class="stat-icon">&#10024;</span>
+                        <span class="stat-label">Experience</span>
+                        <span class="stat-value">7,850 XP</span>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Right-Sidebar Panels: Journey Checklist & Note -->
+        <aside id="hud-right-sidebar" class="hud-sidebar hud-transition">
+            <!-- Journey Progress Parchment -->
+            <div id="journey-parchment" class="parchment-panel">
+                <div class="parchment-seal"></div>
+                <h3 class="parchment-title font-cinzel">JOURNEY PROGRESS</h3>
+                <ul class="journey-checklist">
+                    <li class="journey-item checked" data-target="1">
+                        <span class="checkbox">&#10004;</span>
+                        <span class="item-name">Starter Village</span>
+                        <span class="item-comp">100%</span>
+                    </li>
+                    <li class="journey-item checked" data-target="2">
+                        <span class="checkbox">&#10004;</span>
+                        <span class="item-name">Python Woods</span>
+                        <span class="item-comp">100%</span>
+                    </li>
+                    <li class="journey-item checked" data-target="3">
+                        <span class="checkbox">&#10004;</span>
+                        <span class="item-name">Automation Canyon</span>
+                        <span class="item-comp">90%</span>
+                    </li>
+                    <li class="journey-item checked" data-target="4">
+                        <span class="checkbox">&#10004;</span>
+                        <span class="item-name">Data Kingdom</span>
+                        <span class="item-comp">85%</span>
+                    </li>
+                    <li class="journey-item checked" data-target="5">
+                        <span class="checkbox">&#10004;</span>
+                        <span class="item-name">Project Harbor</span>
+                        <span class="item-comp">80%</span>
+                    </li>
+                    <li class="journey-item" data-target="6">
+                        <span class="checkbox"></span>
+                        <span class="item-name">Achievement Mountain</span>
+                        <span class="item-comp">70%</span>
+                    </li>
+                    <li class="journey-item" data-target="7">
+                        <span class="checkbox"></span>
+                        <span class="item-name">AI Citadel</span>
+                        <span class="item-comp">60%</span>
+                    </li>
+                    <li class="journey-item" data-target="8">
+                        <span class="checkbox"></span>
+                        <span class="item-name">Internship Portal</span>
+                        <span class="item-comp">50%</span>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Bottom-Left: Scroll Note -->
+        <section id="hud-bottom-left" class="parchment-scroll hud-transition">
+            <div class="scroll-ribbon"></div>
+            <h4 class="scroll-title font-cinzel">A NOTE FROM NAVEEN</h4>
+            <p class="scroll-text">
+                "Every line of code, every dataset, and every challenge shapes the hero we become."
+            </p>
+            <div class="scroll-quill"></div>
+        </section>
+
+        <!-- Bottom-Center: Bottom Navigation Bar -->
+        <nav id="hud-bottom-nav" class="hud-transition">
+            <button class="nav-btn active" data-region="1"><span class="nav-btn-icon">&#127969;</span><span>Home</span></button>
+            <button class="nav-btn" data-region="1"><span class="nav-btn-icon">&#129497;</span><span>About Me</span></button>
+            <button class="nav-btn" data-region="2"><span class="nav-btn-icon">&#128220;</span><span>Skills</span></button>
+            <button class="nav-btn" data-region="5"><span class="nav-btn-icon">&#128674;</span><span>Projects</span></button>
+            <button class="nav-btn" data-region="6"><span class="nav-btn-icon">&#127942;</span><span>Achievements</span></button>
+            <button class="nav-btn" data-region="7"><span class="nav-btn-icon">&#127984;</span><span>Goals</span></button>
+            <button class="nav-btn" data-region="8"><span class="nav-btn-icon">&#128172;</span><span>Contact</span></button>
+        </nav>
+
+        <!-- Bottom-Right: Audio Panel -->
+        <section id="hud-audio-panel" class="hud-panel glass-panel hud-transition">
+            <div class="audio-control-layout">
+                <button id="music-toggle-btn" class="audio-btn paused" aria-label="Toggle Music">
+                    <span class="music-note-icon">&#9835;</span>
+                </button>
+                <div class="audio-track-info">
+                    <span class="now-playing-label">Now Playing</span>
+                    <span id="track-name" class="track-title font-cinzel">Lo-fi Adventure</span>
+                </div>
+                <!-- Real-time bouncing CSS/JS bars simulating visualizer -->
+                <div class="audio-visualizer">
+                    <div class="bar bar-1"></div>
+                    <div class="bar bar-2"></div>
+                    <div class="bar bar-3"></div>
+                    <div class="bar bar-4"></div>
+                    <div class="bar bar-5"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- REGION INFO MODAL POPUP                    -->
+        <!-- ========================================== -->
+        <div id="region-modal" class="modal-overlay hidden">
+            <div class="modal-card parchment-modal">
+                <button id="modal-close-btn" class="close-seal-btn" aria-label="Close Modal">&times;</button>
+                
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <div class="region-badge-container">
+                            <span id="modal-region-num" class="region-num-badge">1</span>
+                        </div>
+                        <div class="region-title-info">
+                            <h2 id="modal-region-title" class="region-title font-cinzel">Starter Village</h2>
+                            <p id="modal-region-desc" class="region-desc">The beginning of Naveen's journey.</p>
+                        </div>
+                        <div class="region-progress-badge">
+                            <span class="prog-label">Completion:</span>
+                            <span id="modal-region-progress" class="prog-val">100%</span>
+                        </div>
+                    </div>
+
+                    <hr class="modal-divider">
+
+                    <!-- Modal Body (Dynamic content injected here) -->
+                    <div id="modal-body" class="modal-scroll-body">
+                        <!-- Content will be injected dynamically via app.js -->
+                    </div>
+
+                    <div class="modal-footer">
+                        <button id="modal-action-btn" class="rpg-btn">CONTINUE JOURNEY</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievement Unlock Notification Pop-up -->
+        <div id="achievement-popup" class="achievement-toast hidden">
+            <div class="achievement-icon-frame">
+                <span class="toast-star">&#10024;</span>
+            </div>
+            <div class="achievement-toast-content">
+                <span class="achievement-title-tag">ACHIEVEMENT UNLOCKED!</span>
+                <span id="achievement-name" class="achievement-name-text">Python Apprentice</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- JS Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
